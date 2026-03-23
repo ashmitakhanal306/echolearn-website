@@ -1,0 +1,480 @@
+/* ============================================
+   Isidor.ai Premium Background UI Theme
+   ============================================ */
+
+.isidor-theme {
+  --isidor-bg: #000000;
+  --isidor-cyan: #00f0ff;
+  --isidor-blue: #102bff;
+  --isidor-text: #ffffff;
+  --isidor-text-dim: #b0b0b0;
+  --isidor-grid: rgba(255, 255, 255, 0.05);
+  --isidor-border: rgba(255, 255, 255, 0.1);
+  --isidor-border-dotted: rgba(255, 255, 255, 0.2);
+  --isidor-code-bg: rgba(255, 255, 255, 0.08);
+  
+  background-color: var(--isidor-bg) !important;
+  color: #fff !important;
+  position: relative;
+  min-height: 100vh;
+  padding-top: 6rem;
+}
+
+/* Background Grids & Dots */
+.isidor-theme::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#wavy-canvas {
+  opacity: 0.8; /* Significant increase from 0.15 */
+  filter: none; /* Remove blur for sharpness */
+}
+
+/* Corner Glowing Accents */
+.isidor-theme::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(16, 43, 255, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Force Sharp Corners */
+.isidor-theme *, 
+.isidor-theme *::before, 
+.isidor-theme *::after {
+  border-radius: 0 !important;
+  clip-path: none !important;
+}
+
+/* Sidebar / Divider Lines */
+.isidor-theme .container-narrow {
+  position: relative;
+  z-index: 10;
+  border-left: 1px dotted var(--isidor-border-dotted);
+  border-right: 1px dotted var(--isidor-border-dotted);
+  padding: 0 var(--space-xl);
+  min-height: calc(100vh - 6rem);
+  max-width: 1100px;
+}
+
+/* Heading Typography */
+.isidor-theme h1, 
+.isidor-theme .section-title {
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 900;
+}
+
+/* Breadcrumbs & Small Labels */
+.isidor-theme .lesson-breadcrumb,
+.isidor-theme .badge {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.7rem;
+  border: 1px solid var(--isidor-border);
+  padding: 4px 12px;
+  background: transparent;
+}
+
+/* Content Area Fixes */
+.isidor-theme .lesson-content {
+  margin-top: var(--space-xl);
+}
+
+.isidor-theme .lesson-content p,
+.isidor-theme .lesson-content li {
+  font-size: 1.15rem !important;
+  line-height: 1.7 !important;
+  color: var(--isidor-text-dim) !important;
+}
+
+.isidor-theme .lesson-content h2 {
+  font-size: 1.85rem !important;
+  color: var(--isidor-text) !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 1rem !important;
+  border-left: 4px solid var(--isidor-cyan) !important;
+  padding-left: 1.25rem !important;
+}
+
+.isidor-theme .lesson-content strong {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+/* Practice Page Typography */
+.isidor-theme .question-text {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--isidor-text) !important;
+  line-height: 1.4 !important;
+  margin-bottom: 2rem !important;
+}
+
+.isidor-theme .option-item span {
+  font-size: 1.1rem !important;
+  color: var(--isidor-text-dim) !important;
+}
+
+.isidor-theme .option-item.selected span,
+.isidor-theme .option-item.correct span {
+  color: #fff !important;
+}
+
+/* Inline Code & Tags */
+.isidor-theme code,
+.isidor-theme .inline-code {
+  font-family: var(--font-mono) !important;
+  background: var(--isidor-code-bg) !important;
+  color: var(--isidor-cyan) !important;
+  padding: 0.2rem 0.5rem !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(0, 240, 255, 0.15) !important;
+  font-size: 0.9em !important;
+  font-weight: 500 !important;
+}
+
+.isidor-theme .lesson-summary-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--isidor-border-dotted);
+}
+
+/* Code Blocks */
+.isidor-theme .code-block {
+  background: rgba(5, 5, 5, 0.8) !important;
+  border: 1px solid var(--isidor-border) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 10px 10px 0px rgba(0, 240, 255, 0.03);
+  font-size: 1.05rem !important;
+  padding: var(--space-lg) !important;
+}
+
+/* Navigation Buttons */
+.isidor-theme .btn {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  box-shadow: none;
+}
+
+.isidor-theme .btn-primary {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.isidor-theme .btn:hover {
+  background: var(--isidor-cyan);
+  border-color: var(--isidor-cyan);
+  color: #000;
+  transform: none;
+}
+
+/* Navbar Scrolled state for Isidor */
+.isidor-theme .navbar.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  border-bottom: 1px dotted var(--isidor-border-dotted);
+}
+/* Language Hub Tabs */
+.isidor-theme .tabs {
+  border-bottom: 1px dotted var(--isidor-border-dotted);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  gap: var(--space-md);
+}
+
+.isidor-theme .tab {
+  background: transparent;
+  border: none;
+  color: var(--isidor-text-dim);
+  padding: 12px 24px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.isidor-theme .tab.active {
+  color: var(--isidor-cyan);
+}
+
+.isidor-theme .tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--isidor-cyan);
+}
+
+/* Lesson Items in Isidor Theme */
+.isidor-theme .lesson-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--isidor-border);
+  margin-bottom: var(--space-md);
+  padding: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.isidor-theme .lesson-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--isidor-cyan);
+  box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.05);
+}
+
+.isidor-theme .lesson-number {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--isidor-border-dotted);
+  min-width: 40px;
+}
+
+.isidor-theme .lesson-item.completed .lesson-number {
+  color: #10b981;
+}
+
+.isidor-theme .lesson-info h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.isidor-theme .lesson-info p {
+  font-size: 0.95rem !important;
+  color: var(--isidor-text-dim) !important;
+}
+
+.isidor-theme .lesson-status {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Back Button */
+.isidor-theme .back-btn {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  color: var(--isidor-text-dim);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-2xl);
+  cursor: pointer;
+  display: inline-block;
+}
+
+.isidor-theme .back-btn:hover {
+  color: #fff;
+}
+
+/* Tree Container Glow */
+.isidor-theme .tree-svg {
+  filter: drop-shadow(0 0 30px rgba(0, 240, 255, 0.05)) !important;
+}
+
+/* ============================================
+   Neural Link Card — Language Hero
+   ============================================ */
+
+.neural-card {
+  /* Let canvas texture show as the actual background */
+  background: #060608 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease !important;
+  cursor: default;
+  /* Default mouse position (centre) */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neural spotlight glow — only at cursor position */
+.neural-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Tight radial spotlight centered on --mouse-x / --mouse-y */
+  background: radial-gradient(
+    circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--lang-color, #00f0ff) 25%, transparent),
+    color-mix(in srgb, var(--lang-color, #00f0ff) 5%, transparent) 40%,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Hover glow activation */
+.scratchy-card:hover .scratchy-glow,
+.scratchy-card:focus-within .scratchy-glow {
+  opacity: 1;
+}
+
+/* Card border glow on hover */
+.neural-card:hover {
+  border-color: color-mix(in srgb, var(--lang-color, #00f0ff) 40%, transparent) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--lang-color, #00f0ff) 20%, transparent),
+    0 0 30px color-mix(in srgb, var(--lang-color, #00f0ff) 10%, transparent) !important;
+}
+
+.neural-card:hover .neural-glow {
+  opacity: 1;
+}
+
+/* Neural canvas: sharp and crisp */
+.neural-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1 !important;
+}
+
+/* Icon gets a technical glow on hover */
+.neural-card:hover .neural-icon {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--lang-color, #00f0ff) 40%, transparent),
+    0 0 25px color-mix(in srgb, var(--lang-color, #00f0ff) 30%, transparent) !important;
+  transition: box-shadow 0.4s ease !important;
+}
+
+/* ============================================
+   Code Editor Component
+   ============================================ */
+
+.code-editor-container {
+  position: relative;
+  background: rgba(13, 14, 20, 0.8);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: var(--space-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),
+              inset 0 0 20px rgba(0, 240, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.code-editor-container:focus-within {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15),
+              inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.code-editor-header {
+  height: 36px;
+  background: rgba(26, 27, 33, 0.9);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-md);
+  gap: 8px;
+}
+
+.editor-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.editor-dot.red { background: #ff5f56; }
+.editor-dot.yellow { background: #ffbd2e; }
+.editor-dot.green { background: #27c93f; }
+
+.editor-lang-tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.code-editor-body {
+  display: flex;
+  min-height: 250px;
+}
+
+.code-editor-lines {
+  width: 45px;
+  background: rgba(13, 14, 20, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-md);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  user-select: none;
+}
+
+.code-editor-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e6edf3;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 0.95rem;
+  padding: var(--space-md);
+  resize: vertical;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.solution-overlay {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.diff-content {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: var(--space-md);
+  background: rgba(13, 14, 20, 0.8);
+  border-radius: 8px;
+  margin-top: var(--space-sm);
+  overflow-x: auto;
+}
+
+.diff-added { color: #a6e22e; background: rgba(166, 226, 46, 0.1); }
+.diff-removed { color: #f92672; background: rgba(249, 38, 114, 0.1); }

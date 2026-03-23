@@ -1,0 +1,21 @@
+{
+  "name": "echolearn",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "terser": "^5.46.1",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@glidejs/glide": "^3.7.1",
+    "gsap": "^3.12.0",
+    "jquery": "^4.0.0",
+    "jquery.ripples": "^0.6.3"
+  }
+}
